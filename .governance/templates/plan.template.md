@@ -13,3 +13,10 @@
 ## 3. Security & Risk Boundaries
 * Authentication/authorization rules.
 * Prompt injection defense or boundary input validation.
+
+---
+
+## 4. AI Agent & Runtime Harness Architecture (Optional — Mark N/A if not an agent feature)
+* **State Graph Nodes & Edges:** Define perceiving, planning, execution, and reflection nodes.
+* **Memory Strategy:** Define Working Memory token budget, Episodic Checkpointer (PostgreSQL/Redis), and Semantic RAG stores.
+* **Tool Schemas & Safety:** List Pydantic-validated tool definitions and human-in-the-loop approval gates.

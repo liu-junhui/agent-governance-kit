@@ -99,3 +99,17 @@ In autonomous multi-agent software engineering, unconstrained coding agents suff
 ### Step 7: Human Merge Sign-Off
 * **Action:** Human engineer reviews review reports and merges PR.
 * **Why:** Human-in-the-loop accountability for final production deployment.
+
+---
+
+## 4. Building LLM Agent Applications with This Kit
+
+When your feature involves building an **AI Agent Application** (e.g., ReAct loops, RAG search, tool calling), you use the exact same feature triad (`spec.md`, `plan.md`, `tasks.md`), and complete **Section 4 of `plan.md`** covering:
+
+1. **Deterministic State Graphs:** Model agent execution flows as directed graphs (e.g., LangGraph) with explicit fallback edges—never open-ended `while(true)` loops.
+2. **Tiered Memory Management:**
+   * *Tier 1 (Working Memory / Hot):* Active scratchpad and current turn (<8k tokens).
+   * *Tier 2 (Episodic Memory / Warm):* Session checkpointer (PostgreSQL/Redis).
+   * *Tier 3 (Semantic Memory / Cold):* RAG vector search (pgvector).
+3. **Pydantic Tool Validation & Circuit Breakers:** Validate all tool arguments strictly via Pydantic schemas, and enforce a 3-strike circuit breaker on tool errors.
+
